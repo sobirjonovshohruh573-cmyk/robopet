@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboPet · Dombit International School</title>
+<meta name="description" content="A two-wheel self-balancing robot pet built with Arduino, made to roam the corridors of Dombit International School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top"><span class="logo-dot"></span>RoboPet</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#parts">Parts</a>
+    <a href="#plan">Plan</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+        <h1>Meet <span class="hl">RoboPet</span>.<br>It never falls over.</h1>
+      <p class="lead">The Dombit International School robotics project: a two-wheeled, self-balancing robot pet powered by Arduino. It will zip through our school corridors, staying upright by constantly correcting itself, hundreds of times every second.</p>
+      <a class="btn" href="#how">See how it balances</a>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="corridor">
+        <div class="lights"></div>
+        <div class="doors"></div>
+        <div class="floor"></div>
+      </div>
+      <div class="bot">
+        <div class="bot-tilt">
+          <div class="ear ear-l"></div><div class="ear ear-r"></div>
+          <div class="head">
+            <div class="eye"><i></i></div><div class="eye"><i></i></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="body"><span class="led"></span></div>
+          <div class="wheel"><b></b></div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="section">
+    <div class="section-head reveal">
+      <h2>An upside-down pendulum on wheels</h2>
+      <p>Like balancing a broom on your hand: if it leans forward, drive forward underneath it. RoboPet does this in a loop that never stops.</p>
+    </div>
+
+    <div class="how-grid">
+      <ol class="steps reveal">
+        <li><b>Sense</b><span>The MPU6050 sensor measures how far the body is tilting.</span></li>
+        <li><b>Think</b><span>Arduino runs a PID control loop to decide how hard to correct.</span></li>
+        <li><b>Move</b><span>The motor driver spins both wheels toward the lean.</span></li>
+        <li><b>Repeat</b><span>All over again, about 200 times every second.</span></li>
+      </ol>
+
+      <div class="demo reveal">
+        <div class="demo-stick" id="stick"><span></span></div>
+        <div class="demo-ground"><div class="demo-wheel" id="demoWheel"></div></div>
+        <label>Push RoboPet
+          <input type="range" id="push" min="-30" max="30" value="0">
+        </label>
+        <p class="readout">Tilt: <b id="tiltVal">0°</b> · Motor: <b id="motorVal">hold</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTS -->
+  <section id="parts" class="section dark">
+    <div class="section-head reveal">
+      <h2>What's inside</h2>
+    </div>
+    <div class="parts">
+      <article class="card reveal"><div class="ico">🧠</div><h3>Arduino Nano</h3><p>The brain. Runs the balance code.</p></article>
+      <article class="card reveal"><div class="ico">🧭</div><h3>MPU6050</h3><p>Gyroscope + accelerometer to feel the tilt.</p></article>
+      <article class="card reveal"><div class="ico">⚙️</div><h3>2 × DC gear motors</h3><p>One for each wheel, with enough torque to correct fast.</p></article>
+      <article class="card reveal"><div class="ico">🔌</div><h3>L298N driver</h3><p>Lets the small Arduino control the big motors.</p></article>
+      <article class="card reveal"><div class="ico">🔋</div><h3>Li-ion battery pack</h3><p>Power for the motors and the brain.</p></article>
+      <article class="card reveal"><div class="ico">📡</div><h3>HC-SR04 sensor</h3><p>Ultrasonic eyes so it can notice people ahead.</p></article>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan" class="section">
+    <div class="section-head reveal">
+      <h2>From idea to corridor</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><span>1</span><h3>Design</h3><p>Sketch the body, pick the parts.</p></div>
+      <div class="tl reveal"><span>2</span><h3>Build</h3><p>Assemble the frame, wheels and wiring.</p></div>
+      <div class="tl reveal"><span>3</span><h3>Tune</h3><p>Adjust PID values until it stands.</p></div>
+      <div class="tl reveal"><span>4</span><h3>Roam</h3><p>Release RoboPet into the corridors!</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>RoboPet</b> · a student project of Dombit International School</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
